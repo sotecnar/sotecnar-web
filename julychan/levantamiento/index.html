@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Levantamiento técnico - SOTECNAR</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101820);--ink:light-dark(#10202f,#e8edf2);--mut:light-dark(#4d5b69,#a3b0bd);--line:light-dark(#cdd6cf,#33424f);--soft:light-dark(#f1f5ec,#18232f);--az:#20487b;--vd:#81a367}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:920px;margin:0 auto;padding:0 18px}
+h1,h2{line-height:1.08;margin:0}
+:focus-visible{outline:3px solid var(--vd);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#fff;border-bottom:8px solid transparent;border-image:linear-gradient(90deg,#b6cc84,#81a367,#496f72,#20487b) 1}
+.top .w{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;padding-block:14px}
+.top img{height:52px;width:auto;max-width:100%}
+.top small{color:#20487b;font-weight:600;font-size:14px}
+.hero{padding:30px 0 18px}
+.para{display:flex;align-items:center;gap:14px;margin-bottom:16px;color:var(--mut);font-size:15px}
+.para img{width:72px;height:72px;flex:none}
+.para b{display:block;color:var(--ink);font-size:18px}
+.hero h1{font-size:clamp(32px,6vw,46px);margin-bottom:12px}
+.hero p{max-width:64ch;color:var(--mut);margin:.5em 0}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.prog .w{display:flex;align-items:center;gap:10px 14px;padding-block:8px;font-size:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:100px;height:6px;background:var(--soft)}.bar i{display:block;height:100%;width:0;background:var(--vd)}
+#guard{color:var(--mut)}
+.pbtn{min-height:40px;padding:0 12px;border:1.5px solid var(--az);border-radius:6px;background:var(--bg);color:var(--ink);font:600 14px "Schibsted Grotesk",sans-serif;cursor:pointer}
+.banner{display:none;background:light-dark(#eaf2ff,#18263a);border-left:5px solid var(--az);padding:12px 14px;border-radius:6px;margin-top:14px}
+.banner.on{display:block}
+</style>
+<div class="top"><div class="w"><img src="logo.jpg" alt="SOTECNAR" width="680" height="130"><small>Levantamiento técnico</small></div></div>
+<header class="hero"><div class="w">
+<div class="para" id="para"></div>
+<h1>Levantamiento técnico e inventario</h1>
+<p>Este formulario reúne el detalle de equipos, red, programas y respaldos para completar el plan de trabajo. Lo puede llenar por partes: <b>se guarda solo</b> en este equipo.</p>
+<p>¿Va a seguir en otro computador? Use <b>«Guardar avance»</b> arriba: le da un archivo o un enlace para continuar donde quedó.</p>
+<div class="banner" id="banner"></div>
+</div></header>
+<div class="prog"><div class="w"><span id="cnt">0 respondidas</span><div class="bar"><i id="bar"></i></div><span id="guard"></span><button class="pbtn" type="button" id="goSave">Guardar avance</button></div></div>
+
+<style>
+section.s{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 16px;padding:30px 0 8px;border-top:3px solid var(--az);margin-top:24px}
+.num{font-size:48px;font-weight:800;line-height:.9;color:var(--az)}
+section.s h2{font-size:clamp(23px,4vw,30px);margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 10px;font-size:15px}
+.q{padding:13px 0;border-bottom:1px solid var(--line)}
+.q .t{display:block;font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 15px;border:1.5px solid var(--line);border-radius:6px;cursor:pointer;font-size:15px;user-select:none}
+.opts input:checked+label{background:var(--az);color:#fff;border-color:var(--az)}
+.opts input:checked+label::before{content:"✓"}
+.opts input:focus-visible+label{outline:3px solid var(--vd);outline-offset:2px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:3px solid var(--vd);outline-offset:0}
+.tb{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+.tb table{border-collapse:collapse;width:100%;min-width:660px}
+.tb th{background:var(--az);color:#fff;font-size:13px;text-align:left;padding:8px;font-weight:600;vertical-align:bottom}
+.tb td{padding:2px;border-top:1px solid var(--line)}.tb td+td{border-left:1px solid var(--line)}
+.tb td input{border:0;border-radius:0;padding:8px;min-height:40px;font-size:15px;background:light-dark(#fafcf8,#141e28)}
+.tb td.x{width:44px;text-align:center}
+.mini{min-height:44px;padding:0 14px;border:1.5px solid var(--az);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.mini.del{border:0;width:40px;padding:0;color:var(--mut);font-size:20px}
+.add{margin-top:8px}
+.wa-s{margin:14px 0 4px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
+.wa-s a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:6px;background:#25d366;color:#08261a;font-weight:700;text-decoration:none}
+.steps{counter-reset:st;list-style:none;padding:0;margin:6px 0 0;display:grid;gap:10px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{content:counter(st);width:30px;height:30px;border-radius:50%;background:var(--vd);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps kbd{font:600 14px "Schibsted Grotesk",sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:1px 6px;background:var(--soft)}
+code{font-family:Consolas,ui-monospace,monospace;font-size:13px;background:#0f2238;color:#e6eef7;padding:10px 12px;display:block;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.tip{font-size:14px;color:var(--mut)}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.ph figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--soft)}
+.ph img{display:block;width:100%;height:120px;object-fit:cover}
+.ph figcaption{padding:6px;display:grid;gap:6px}
+.ph figcaption input{font-size:14px;padding:6px 8px}
+.ph figcaption button{min-height:36px;font-size:13px}
+.up{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:6px;background:var(--az);color:#fff;font-weight:700;cursor:pointer}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.up:focus-within{outline:3px solid var(--vd);outline-offset:2px}
+@media(max-width:600px){section.s{grid-template-columns:minmax(0,1fr)}.num{font-size:36px;margin-bottom:6px}}
+</style>
+<main class="w" id="form"></main>
+
+<style>
+.end{background:var(--az);color:#fff;margin-top:40px;padding:34px 0 46px}
+.end h2{font-size:clamp(26px,5vw,38px);margin-bottom:10px}
+.end p{max-width:62ch;opacity:.92}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.way{background:#ffffff1a;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.way b{font-size:17px}.way span{font-size:14px;opacity:.88}
+.btn{margin-top:auto;min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;font:700 16px "Schibsted Grotesk",sans-serif;border:0;border-radius:6px;cursor:pointer;text-decoration:none;background:#fff;color:#10202f}
+.btn.g{background:#25d366;color:#08261a}.btn.o{background:transparent;color:#fff;border:2px solid #fff}
+#msg,#smsg{margin-top:14px;min-height:1.4em}
+.small{font-size:13px;opacity:.75;margin-top:20px}
+.save{background:var(--soft);border-radius:10px;padding:18px;margin-top:30px}
+.save h2{font-size:24px;margin-bottom:6px}
+.save .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.save .btn{margin-top:0;background:var(--az);color:#fff}
+.save .btn.o{background:transparent;color:var(--ink);border:2px solid var(--az)}
+.save label.btn{position:relative}
+.save label.btn input{position:absolute;opacity:0;width:1px;height:1px}
+@media(max-width:720px){.ways{grid-template-columns:minmax(0,1fr)}}
+@media print{.top,.prog,.end,.wa-s,.add,.mini,.save,.banner,.up,.ph figcaption button,.cmdbox{display:none!important}
+ body{font-size:12px}section.s{margin-top:10px;padding-top:12px}.q{break-inside:avoid}
+ .opts input:not(:checked)+label{color:#999;border-color:#ddd}
+ .opts input:checked+label{background:#fff!important;color:#000!important;border:2px solid #000!important;font-weight:700}
+ .tb{overflow:visible}.tb table{min-width:0}.tb th{background:#eee!important;color:#000!important}
+ .ph{grid-template-columns:repeat(3,1fr)}.ph img{height:auto;max-height:220px;object-fit:contain}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<div class="w"><section class="save" id="guardar">
+<h2>Guardar avance o seguir en otro computador</h2>
+<p class="tip">En este equipo todo se guarda solo. Para continuar en otro computador, guarde el avance con una de estas dos opciones.</p>
+<div class="row">
+<button class="btn" type="button" id="saveFile">Descargar archivo de avance</button>
+<button class="btn o" type="button" id="saveLink">Copiar enlace para continuar</button>
+<a class="btn o" id="saveWa" href="#" target="_blank" rel="noopener">Enviarme el enlace por WhatsApp</a>
+<label class="btn o">Abrir archivo de avance<input type="file" id="loadFile" accept=".html,.htm,.txt,.json"></label>
+</div>
+<p class="tip">El <b>archivo</b> guarda todo, fotos incluidas: ábralo luego con «Abrir archivo de avance». El <b>enlace</b> guarda las respuestas pero no las fotos.</p>
+<div id="smsg" role="status"></div>
+</section></div>
+
+<section class="end"><div class="w">
+<h2>Enviar la información</h2>
+<p>Use la forma que le funcione. Si una falla, pruebe la siguiente. Lo escrito sigue guardado.</p>
+<div class="ways">
+<div class="way"><b>1. Descargar y enviar el archivo</b><span>Baja un archivo con todas las respuestas y fotos. Adjúntelo en WhatsApp como documento o por correo.</span><button class="btn" id="dl" type="button">Descargar respuestas</button></div>
+<div class="way"><b>2. WhatsApp por secciones</b><span>Cada sección tiene su botón verde: mensajes cortos. Las fotos van solo en el archivo o se envían aparte.</span><a class="btn g" href="#s1">Ir a la primera sección</a></div>
+<div class="way"><b>3. Guardar en PDF</b><span>Abre la impresión: elija «Guardar como PDF». Las opciones marcadas salen con ✓ y las fotos incluidas.</span><button class="btn" id="pr" type="button">Imprimir / PDF</button></div>
+</div>
+<div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="copy" type="button">Copiar todo el texto</button><button class="btn o" id="reset" type="button">Borrar respuestas</button></div>
+<div id="msg" role="status"></div>
+<p class="small">Enviar a SOTECNAR: WhatsApp +57 317 643 0713 · info@sotecnar.com. Información confidencial, tratada conforme a la Ley 1581 de 2012.</p>
+</div></section>
+
+<script>
+{
+const CFG={cliente:'Carnes Frías Julychan',empresa:'JULYCHAN S.A.S',logo:'logo-cliente.png',sedes:['Principal','Bodega','Planta'],key:'sotecnar-lt-julychan-v1'};
+const SN=['Sí','No','No sé'];
+const sedes=CFG.sedes;
+const S=[
+{t:'Datos de contacto',d:'Quién llena este levantamiento.',q:[
+{id:'emp',t:'Empresa',k:'x',v:CFG.empresa},
+{id:'rnom',t:'Nombre y cargo de quien responde',k:'x'},
+{id:'rtel',t:'Teléfono y correo',k:'x'},
+{id:'rotr',t:'Otros proveedores técnicos (cámaras, programas, internet) y su contacto',k:'a'}]},
+{t:'Sedes e internet',d:'Una fila por sede.',q:[
+{id:'tsed',t:'Sedes',tb:['Sede','Dirección','Operador y velocidad contratada','¿IP pública fija?','N.º de computadores','N.º de cámaras'],r:sedes.length,pre:sedes.map(s=>[s])},
+{id:'scon',t:'¿Las sedes están conectadas entre sí?',o:['Sí, por VPN','Solo por acceso remoto','No están conectadas','No sé']},
+{id:'swif',t:'WiFi en cada sede: cantidad de puntos de acceso y marca',k:'x'},
+{id:'spla',t:'¿Existe plano o diagrama de la red?',o:SN}]},
+{t:'Programas que usa la empresa',d:'Contabilidad, facturación, nómina, inventario y cualquier otro programa importante.',q:[
+{id:'tsw',t:'Programas',tb:['Programa','¿Para qué se usa?','¿Dónde está instalado?','¿Desde qué sedes se usa?','Proveedor / soporte','Tamaño de la base de datos'],r:4,pre:[['World Office','Contabilidad'],['','Facturación electrónica'],['','Nómina'],['','Inventario / producción']]},
+{id:'swor',t:'¿Cómo entran las sedes a los programas?',o:['Escritorio remoto al servidor','Instalado en cada PC','Por internet / nube','Cada sede tiene su propio programa']},
+{id:'sfe',t:'¿La facturación electrónica depende de que el servidor esté encendido?',o:SN}]},
+{t:'Servidores',d:'Incluya cualquier PC que funcione como servidor.',q:[
+{id:'tsrv',t:'Servidores',tb:['Nombre del equipo','Sede','Sistema operativo','Procesador y memoria RAM','¿Qué programas tiene?','Antivirus'],r:2}]},
+{t:'Espacio a respaldar',d:'Para cotizar la copia de seguridad en la nube se necesita saber cuánto espacio está USADO en cada disco.',q:[
+{id:'guia',t:'Cómo sacar el espacio de los discos (en cada servidor)',guide:1},
+{id:'dres',t:'Pegue aquí el resultado (Ctrl + V)',k:'a',ph:'Aquí debe aparecer una tabla con las letras de los discos, el total y lo usado'},
+{id:'tdis',t:'Si prefiere, escríbalo a mano: un disco por fila',tb:['Equipo','Disco (C:, D:…)','Tamaño total (GB)','Espacio usado (GB)','¿Qué guarda?'],r:3},
+{id:'carp',t:'Cómo ver el tamaño de una carpeta',guide:2},
+{id:'tcar',t:'Carpetas importantes',tb:['Carpeta (ruta o nombre)','Equipo','Tamaño (GB)','¿Qué contiene?'],r:3},
+{id:'dsed',t:'Información de Bodega y Planta que se debe respaldar (qué es y tamaño aproximado)',k:'a'},
+{id:'dnas',t:'NAS: marca, tamaño total y espacio usado',k:'x'},
+{id:'dret',t:'¿Cuánto tiempo se deben conservar las copias?',o:['30 días','3 meses','1 año','Más de 1 año']},
+{id:'dsub',t:'Velocidad de SUBIDA del internet de la sede principal',k:'x',ph:'Puede medirla en fast.com (ver «más información») o en speedtest.net'}]},
+{t:'Respaldos actuales',d:'Detalle de cómo se hacen hoy.',q:[
+{id:'bprg',t:'Programa o método con el que se hacen las copias',k:'x'},
+{id:'bque',t:'Carpetas y bases de datos que se copian, y destino exacto',k:'a'},
+{id:'bsan',t:'¿Hay alguna copia sana de antes del evento? ¿Dónde está?',k:'x'}]},
+{t:'Computadores',d:'Una fila por equipo. Agregue las que necesite.',q:[
+{id:'tpc',t:'Computadores',tb:['Nombre del equipo','Usuario / área','Sede','Sistema operativo','Antivirus','Programas de acceso remoto'],r:6}]},
+{t:'Red, racks y cableado',d:'Módems, routers, switches, puntos de acceso, NAS, UPS y racks.',q:[
+{id:'tred',t:'Equipos de red',tb:['Tipo de equipo','Marca y modelo','Sede','Ubicación','IP','¿Quién lo administra?'],r:5},
+{id:'rack',t:'Estado de racks y cableado',o:['Ordenado y marcado','Funciona pero desordenado','Sin rack / cables sueltos','No sé']},
+{id:'fotos',t:'Fotos de racks, cableado y equipos',photo:1}]},
+{t:'Cámaras y grabadores',d:'Si las maneja otro proveedor, sus datos para coordinar.',q:[
+{id:'tnvr',t:'Grabadores',tb:['Sede','Marca','Canales','Cámaras conectadas','¿Cómo se ven desde afuera?'],r:sedes.length,pre:sedes.map(s=>[s])},
+{id:'cadm',t:'¿Quién administra los grabadores?',k:'x'}]},
+{t:'Accesos remotos',d:'El detalle de lo que entra desde internet.',q:[
+{id:'apue',t:'Puertos abiertos en el módem o router: número y hacia qué equipo',k:'a'},
+{id:'ardp',t:'¿Qué equipos tienen escritorio remoto habilitado y quién lo usa?',k:'a'},
+{id:'aany',t:'¿En qué equipos está AnyDesk / TeamViewer y quién entra por ahí?',k:'a'},
+{id:'aext',t:'Proveedores externos que entran por acceso remoto (programas, contador, otros)',k:'x'}]},
+{t:'Cuentas y licencias',d:'Quién es el administrador o titular y cuándo vence.',q:[
+{id:'tcue',t:'Servicios',tb:['Servicio','Administrador / titular','Vencimiento'],r:7,pre:[['Google Workspace'],['Antivirus'],['World Office'],['Facturación electrónica'],['Almacenamiento en la nube'],['Operador de internet'],['Dominio y página web']]}]},
+{t:'Después del evento',d:'Lo que se hizo tras el incidente.',q:[
+{id:'eform',t:'¿Qué equipos se formatearon o reinstalaron?',k:'x'},
+{id:'enor',t:'¿Qué equipos no se han revisado todavía?',k:'x'},
+{id:'enot',t:'¿Se guardó la nota de rescate, registros o archivos dañados de muestra?',o:SN},
+{id:'eden',t:'¿Se denunció el incidente? (CAI Virtual de la Policía)',o:SN},
+{id:'eobs',t:'Observaciones',k:'a'}]}
+];
+const GUIDE={
+1:`<ol class="steps">
+<li><div>En el servidor, haga clic en el botón <b>Inicio</b> de Windows (abajo a la izquierda) y escriba <b>PowerShell</b>. Haga clic en <b>Windows PowerShell</b>. Se abre una ventana azul o negra.</div></li>
+<li><div>Toque el botón <b>Copiar comando</b> de aquí abajo.<code id="c1">Get-Volume | Where-Object DriveLetter | Select-Object DriveLetter, FileSystemLabel, @{n='TotalGB';e={[math]::Round($_.Size/1GB)}}, @{n='UsadoGB';e={[math]::Round(($_.Size-$_.SizeRemaining)/1GB)}} | Format-Table -AutoSize | Out-String | clip</code><button type="button" class="mini cmdbox" data-cmd="c1">Copiar comando</button></div></li>
+<li><div>En la ventana de PowerShell haga <b>clic derecho</b> (así se pega) y luego presione <kbd>Enter</kbd>. No aparece nada en pantalla: es normal, el resultado quedó copiado.</div></li>
+<li><div>Vuelva a esta página, haga clic en el cuadro de abajo y presione <kbd>Ctrl</kbd> + <kbd>V</kbd>. Debe aparecer una tabla con los discos.</div></li>
+<li><div>Repita en cada servidor. Si algo no funciona, tome una <b>foto de la pantalla</b> de «Este equipo» y súbala en la sección de fotos.</div></li></ol>`,
+2:`<ol class="steps">
+<li><div>Abra el <b>Explorador de archivos</b> (la carpeta amarilla) y busque la carpeta.</div></li>
+<li><div>Haga <b>clic derecho</b> sobre la carpeta y elija <b>Propiedades</b>.</div></li>
+<li><div>Espere a que el número deje de subir y anote el valor de <b>Tamaño</b>. Sirve para la carpeta de la base de datos de cada programa y para las carpetas compartidas.</div></li></ol>`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={};try{st=JSON.parse(localStorage.getItem(CFG.key)||'{}')}catch(e){}
+let photos=[];
+if(CFG.logo)document.getElementById('para').innerHTML=`<img src="${CFG.logo}" alt="Logo del cliente" width="72" height="72"><div>Preparado para<b>${esc(CFG.cliente)}</b></div>`;
+const F=document.getElementById('form');
+const row=(q,ri)=>`<tr>${q.tb.map((c,ci)=>`<td><input type="text" data-tb="${q.id}" data-r="${ri}" data-c="${ci}" aria-label="${esc(c)} fila ${ri+1}"></td>`).join('')}<td class="x"><button type="button" class="mini del" data-del="${q.id}" aria-label="Quitar fila">×</button></td></tr>`;
+function qHtml(q){
+ if(q.guide)return `<div class="q"><span class="t">${q.t}</span>${GUIDE[q.guide]}</div>`;
+ if(q.photo)return `<div class="q"><span class="t">${q.t}</span><p class="tip">Tome fotos con el celular o súbalas desde el computador: frente del rack, cableado, etiquetas de los equipos. Se reducen de tamaño solas.</p><label class="up">Subir fotos<input type="file" id="phin" accept="image/*" multiple></label><div class="ph" id="phl"></div></div>`;
+ if(q.tb){const n=Math.max(q.r,(st[q.id]||[]).length);return `<div class="q"><span class="t">${q.t}</span><div class="tb"><table><thead><tr>${q.tb.map(c=>`<th>${esc(c)}</th>`).join('')}<th></th></tr></thead><tbody id="tb_${q.id}">${Array.from({length:n},(_,i)=>row(q,i)).join('')}</tbody></table></div><button type="button" class="mini add" data-add="${q.id}">+ Agregar fila</button></div>`}
+ if(q.k)return `<div class="q"><label class="t" for="${q.id}">${q.t}</label>${q.k==='a'?`<textarea id="${q.id}" placeholder="${esc(q.ph||'')}"></textarea>`:`<input type="text" id="${q.id}" placeholder="${esc(q.ph||'')}">`}</div>`;
+ return `<div class="q"><span class="t">${q.t}</span><div class="opts">${q.o.map((o,j)=>`<input type="radio" name="${q.id}" id="${q.id}_${j}" value="${esc(o)}"><label for="${q.id}_${j}">${esc(o)}</label>`).join('')}</div></div>`;
+}
+F.innerHTML=S.map((s,i)=>`<section class="s" id="s${i+1}"><div class="num">${String(i+1).padStart(2,'0')}</div><div><h2>${s.t}</h2><p class="sub">${s.d}</p>${s.q.map(qHtml).join('')}<div class="wa-s" id="wa${i}"></div></div></section>`).join('');
+const all=S.flatMap(s=>s.q).filter(q=>!q.guide&&!q.photo);
+function fill(){all.forEach(q=>{const v=st[q.id];
+ if(q.tb){const tb=document.getElementById('tb_'+q.id),rows=v||q.pre||[];while(tb.rows.length<rows.length)tb.insertAdjacentHTML('beforeend',row(q,tb.rows.length));[...tb.querySelectorAll('input')].forEach(e=>e.value='');rows.forEach((r,ri)=>(r||[]).forEach((c,ci)=>{const e=F.querySelector(`[data-tb="${q.id}"][data-r="${ri}"][data-c="${ci}"]`);if(e)e.value=c||''}))}
+ else if(q.k){document.getElementById(q.id).value=v!=null?v:(q.v||'')}
+ else{[...document.getElementsByName(q.id)].forEach(e=>e.checked=e.value===v)}})}
+function read(q){
+ if(q.tb)return [...F.querySelectorAll(`#tb_${q.id} tr`)].map(tr=>[...tr.querySelectorAll('input')].map(e=>e.value.trim()));
+ if(q.k)return document.getElementById(q.id).value.trim();
+ const e=document.querySelector(`input[name="${q.id}"]:checked`);return e?e.value:'';
+}
+const has=(q,v)=>q.tb?v.some((r,ri)=>r.some((c,ci)=>c&&!(q.pre&&q.pre[ri]&&q.pre[ri][ci]===c))):(!!v&&v!==q.v);
+function secText(i){const s=S[i];let t=`*${i+1}. ${s.t}*\n`;
+ s.q.forEach(q=>{if(q.guide)return;
+  if(q.photo){t+=`• Fotos: ${photos.length} (van en el archivo descargado)\n`;return}
+  const v=read(q);
+  if(q.tb){const rows=v.filter(r=>r.some(Boolean));t+=`${q.t}:\n`;if(!rows.length)t+='  -\n';rows.forEach(r=>{t+='  - '+q.tb.map((c,ci)=>r[ci]?`${c}: ${r[ci]}`:'').filter(Boolean).join(' | ')+'\n'})}
+  else t+=`• ${q.t}: ${v||'-'}\n`;});
+ return t}
+const head=()=>`*LEVANTAMIENTO TÉCNICO - ${(document.getElementById('emp').value.trim()||CFG.cliente).toUpperCase()}*\n`;
+const fullText=()=>head()+'\n'+S.map((_,i)=>secText(i)).join('\n');
+const WA='https://wa.me/573176430713?text=';
+function chunks(t,max=1300){const out=[];let cur='';t.split('\n').forEach(l=>{if((cur+l).length>max&&cur){out.push(cur);cur=''}cur+=l+'\n'});if(cur)out.push(cur);return out}
+const cnt=document.getElementById('cnt'),bar=document.getElementById('bar'),guard=document.getElementById('guard'),msg=document.getElementById('msg'),smsg=document.getElementById('smsg');
+function collect(){const o={};all.forEach(q=>o[q.id]=read(q));return o}
+function save(){st=collect();try{localStorage.setItem(CFG.key,JSON.stringify(st));guard.textContent='Guardado en este equipo ✓'}catch(e){guard.textContent='No se pudo guardar: use «Guardar avance»'}}
+function upd(){let n=0;all.forEach(q=>{if(has(q,read(q)))n++});if(photos.length)n++;const tot=all.length+1;cnt.textContent=`${n} de ${tot} respondidas`;bar.style.width=(n/tot*100)+'%';
+ S.forEach((s,i)=>{const parts=chunks((i===0?head():'')+secText(i));document.getElementById('wa'+i).innerHTML=`<span>Enviar esta sección:</span>`+parts.map((p,k)=>`<a href="${WA+encodeURIComponent(p+(parts.length>1?`(parte ${k+1} de ${parts.length})`:''))}" target="_blank" rel="noopener">WhatsApp${parts.length>1?` ${k+1}/${parts.length}`:''}</a>`).join('')})}
+let tm;F.addEventListener('input',e=>{if(e.target.closest('.ph'))return;clearTimeout(tm);tm=setTimeout(()=>{save();upd()},300)});
+F.addEventListener('change',e=>{if(e.target.id==='phin'||e.target.closest('.ph'))return;save();upd()});
+F.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]'),c=e.target.closest('[data-cmd]');
+ if(a){const q=all.find(x=>x.id===a.dataset.add),tb=document.getElementById('tb_'+q.id);tb.insertAdjacentHTML('beforeend',row(q,tb.rows.length));tb.rows[tb.rows.length-1].querySelector('input').focus()}
+ if(d){const tr=d.closest('tr'),tb=tr.parentNode;if(tb.rows.length>1){tr.remove();[...tb.rows].forEach((r,ri)=>r.querySelectorAll('[data-r]').forEach(x=>x.dataset.r=ri))}else tr.querySelectorAll('input').forEach(x=>x.value='');save();upd()}
+ if(c)copyText(document.getElementById(c.dataset.cmd).textContent,c,'Copiado ✓')});
+async function copyText(t,el,ok){let r=false;try{await navigator.clipboard.writeText(t);r=true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{r=document.execCommand('copy')}catch(_){}ta.remove()}
+ const m=el&&el.tagName==='BUTTON'?el:msg;const old=m.textContent;m.textContent=r?ok:'No se pudo copiar';if(m!==msg)setTimeout(()=>m.textContent=old,2500);return r}
+// ---- fotos (IndexedDB) ----
+const DB=new Promise(res=>{try{const r=indexedDB.open(CFG.key,1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const tx=async(m,fn)=>{const db=await DB;if(!db)return;return new Promise(r=>{const t=db.transaction('f',m);const req=fn(t.objectStore('f'));t.oncomplete=()=>r(req&&req.result);t.onerror=()=>r()})};
+const putPh=p=>tx('readwrite',s=>s.put(p)),delPh=id=>tx('readwrite',s=>s.delete(id)),allPh=()=>tx('readonly',s=>s.getAll());
+function shrink(file){return new Promise(res=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,1400/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.72))};img.onerror=()=>{URL.revokeObjectURL(u);res(null)};img.src=u})}
+const phl=document.getElementById('phl');
+function drawPh(){phl.innerHTML=photos.map(p=>`<figure data-id="${p.id}"><img src="${p.data}" alt=""><figcaption><select data-ps aria-label="Sede">${['',...sedes].map(s=>`<option${s===p.sede?' selected':''}>${esc(s)}</option>`).join('')}</select><input type="text" data-pc value="${esc(p.cap||'')}" placeholder="¿Qué se ve?"><button type="button" class="mini" data-pd>Quitar</button></figcaption></figure>`).join('')}
+document.getElementById('phin').addEventListener('change',async e=>{const fs=[...e.target.files];msg.textContent='';for(const f of fs){const d=await shrink(f);if(!d)continue;const p={id:Date.now()+''+Math.random().toString(36).slice(2,6),data:d,sede:'',cap:''};photos.push(p);await putPh(p)}e.target.value='';drawPh();upd()});
+phl.addEventListener('change',async e=>{const fg=e.target.closest('figure');if(!fg)return;const p=photos.find(x=>x.id===fg.dataset.id);if(e.target.matches('[data-ps]'))p.sede=e.target.value;if(e.target.matches('[data-pc]'))p.cap=e.target.value;await putPh(p)});
+phl.addEventListener('click',async e=>{if(!e.target.matches('[data-pd]'))return;const id=e.target.closest('figure').dataset.id;photos=photos.filter(x=>x.id!==id);await delPh(id);drawPh();upd()});
+// ---- archivo de avance / envío ----
+const fname=()=>'Levantamiento_'+(document.getElementById('emp').value.trim()||CFG.cliente).replace(/[^\wÁÉÍÓÚÑáéíóúñ\-]+/g,'_');
+function report(){const data=JSON.stringify({v:1,key:CFG.key,st:collect(),photos}).replace(/</g,'\\u003c');
+ const body=S.map((s,i)=>`<h2>${i+1}. ${esc(s.t)}</h2>`+s.q.map(q=>{if(q.guide)return'';
+  if(q.photo)return `<div class="g">${photos.map(p=>`<figure><img src="${p.data}"><figcaption>${esc([p.sede,p.cap].filter(Boolean).join(' · '))}</figcaption></figure>`).join('')||'<p>Sin fotos</p>'}</div>`;
+  const v=read(q);if(q.tb){const rows=v.filter(r=>r.some(Boolean));return `<h3>${esc(q.t)}</h3><table><tr>${q.tb.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${q.tb.map((_,ci)=>`<td>${esc(r[ci]||'')}</td>`).join('')}</tr>`).join('')}</table>`}
+  return `<p><b>${esc(q.t)}:</b> ${esc(v||'-')}</p>`}).join('')).join('');
+ return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(fname())}</title><style>body{font:15px/1.5 Arial,sans-serif;max-width:900px;margin:20px auto;padding:0 14px;color:#10202f}h1{color:#20487b}h2{color:#20487b;border-top:3px solid #20487b;padding-top:10px;margin-top:26px}table{border-collapse:collapse;width:100%;margin:6px 0 12px}th,td{border:1px solid #ccc;padding:5px;text-align:left;font-size:13px}th{background:#eef3e8}pre{white-space:pre-wrap}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}figure{margin:0}img{width:100%;border-radius:6px}figcaption{font-size:13px;color:#555}</style></head><body><h1>Levantamiento técnico · ${esc(CFG.cliente)}</h1><p>Generado el ${new Date().toLocaleString('es-CO')} · SOTECNAR</p>${body}<script type="application/json" id="datos">${data}<\/script></body></html>`}
+function download(){const b=new Blob([report()],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname()+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+document.getElementById('dl').addEventListener('click',()=>{save();download();msg.textContent='Archivo descargado (queda en «Descargas»). Adjúntelo en WhatsApp como documento al +57 317 643 0713 o envíelo a info@sotecnar.com.'});
+document.getElementById('saveFile').addEventListener('click',()=>{save();download();smsg.textContent='Archivo de avance descargado. En el otro computador abra esta misma página y use «Abrir archivo de avance».'});
+document.getElementById('goSave').addEventListener('click',()=>document.getElementById('guardar').scrollIntoView({behavior:'smooth'}));
+document.getElementById('loadFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();let d=null;
+ const m=t.match(/<script type="application\/json" id="datos">([\s\S]*?)<\/script>/);try{d=JSON.parse(m?m[1]:t)}catch(_){}
+ if(!d||!d.st){smsg.textContent='Ese archivo no es un avance de este formulario.';return}
+ st=d.st;fill();photos=d.photos||[];const db=await DB;if(db){await tx('readwrite',s=>s.clear());for(const p of photos)await putPh(p)}drawPh();save();upd();smsg.textContent='Avance cargado ✓ Puede seguir llenando.';e.target.value=''});
+// enlace para continuar
+const b64u=u8=>{let s='';u8.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function pack(o){const raw=new TextEncoder().encode(JSON.stringify(o));if(self.CompressionStream){const buf=await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();return 'z'+b64u(new Uint8Array(buf))}return 'r'+b64u(raw)}
+async function unpack(s){const u=ub64(s.slice(1));if(s[0]==='z'){const buf=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();return JSON.parse(new TextDecoder().decode(buf))}return JSON.parse(new TextDecoder().decode(u))}
+const linkFor=async()=>location.origin+location.pathname+'#avance='+await pack(collect());
+document.getElementById('saveLink').addEventListener('click',async e=>{save();const ok=await copyText(await linkFor(),null,'');smsg.textContent=ok?'Enlace copiado ✓ Guárdelo (por ejemplo, envíeselo por correo) y ábralo en el otro computador. Las fotos no van en el enlace.':'No se pudo copiar: use «Enviarme el enlace por WhatsApp» o el archivo.'});
+const saveWa=document.getElementById('saveWa');
+saveWa.addEventListener('click',async e=>{e.preventDefault();save();const url='https://wa.me/?text='+encodeURIComponent('Avance del levantamiento técnico (abrir para continuar):\n'+await linkFor());const w=window.open(url,'_blank');if(!w)location.href=url});
+// enviar / imprimir / borrar
+document.getElementById('copy').addEventListener('click',e=>copyText(fullText(),null,'Texto copiado. Péguelo en WhatsApp o en un correo.'));
+document.getElementById('pr').addEventListener('click',()=>window.print());
+document.getElementById('reset').addEventListener('click',async()=>{if(msg.dataset.c){try{localStorage.removeItem(CFG.key)}catch(e){}await tx('readwrite',s=>s.clear());location.hash='';location.reload()}else{msg.dataset.c=1;msg.textContent='Toque «Borrar respuestas» otra vez para confirmar. Esto no se puede deshacer.'}});
+// arranque
+(async()=>{fill();photos=(await allPh())||[];drawPh();upd();if(Object.keys(st).length)guard.textContent='Respuestas recuperadas ✓';
+ const h=location.hash.match(/^#avance=(.+)$/);if(h){try{const d=await unpack(h[1]);const bn=document.getElementById('banner');bn.classList.add('on');bn.innerHTML='Este enlace trae un avance guardado. <button class="pbtn" type="button" id="useLink">Cargar el avance</button>';document.getElementById('useLink').onclick=()=>{st=d;fill();save();upd();bn.textContent='Avance cargado ✓ Agregue de nuevo las fotos si las había.';history.replaceState(null,'',location.pathname)}}catch(e){}}})();
+}
+</script>
+</body>
+</html>
